@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+:root, [data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #141618; --surface: #1c1f22; --raised: #262a2e; --line: #2e3337;
+  --ink: #e4e7ea; --muted: #9aa2a9; --accent: #6ee7b7; --accent-ink: #0b2a1f; --accent-soft: #6ee7b724; --bad: #f59a92; --bad-soft: #f59a921f;
+  --s1: #1c4438; --s2: #27705a; --s3: #3fa885; --s4: #6ee7b7;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5f4; --surface: #ffffff; --raised: #e9ecea; --line: #d9dedb;
+  --ink: #1b2023; --muted: #57616a; --accent: #0b7f5b; --accent-ink: #ffffff; --accent-soft: #0b7f5b1c; --bad: #b3372d; --bad-soft: #b3372d14;
+  --s1: #c5ebdc; --s2: #84d0b3; --s3: #35a27d; --s4: #0b7f5b;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
+  --font-sans: 'JetBrains Mono Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', Menlo, monospace;
+}
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.6; font-variant-ligatures: none; transition: background-color .2s; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .45; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .monaco-editor :focus-visible { outline: none; }
+  code { font-family: var(--font-mono); background: var(--raised); padding: 1px 6px; border-radius: 5px; }
+}
+.goal-caret { width: 1ch; height: 1.65em; background: color-mix(in srgb, var(--accent) 42%, transparent); border-left: 2px solid var(--accent); border-radius: 2px; pointer-events: none; animation: goal 1.6s ease-in-out infinite; font-family: var(--font-mono); }
+.goal-sel { background: color-mix(in srgb, var(--accent) 26%, transparent); border-bottom: 2px solid var(--accent); }
+@keyframes goal { 50% { opacity: .55 } }
+@keyframes shake { 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(4px) } }
+.shake { animation: shake .14s ease-in-out 2; }
+.rise { animation: rise .18s ease-out; }
+.hint-fade { animation: hint 1.4s ease-out; }
+@keyframes hint { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
