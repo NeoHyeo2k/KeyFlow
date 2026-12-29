@@ -14,6 +14,7 @@ const patchedDompurify = () => ({
 })
 
 export default defineConfig({
+  base: process.env.KEYFLOW_PAGES === 'true' ? '/KeyFlow/' : '/',
   plugins: [patchedDompurify(), react(), tailwindcss()],
   optimizeDeps: { rolldownOptions: { plugins: [patchedDompurify()] } },
   // Monaco is large; it is imported piecemeal and split into its own chunk
